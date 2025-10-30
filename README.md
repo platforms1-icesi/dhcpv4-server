@@ -8,7 +8,6 @@ This project sets up a fully functional DHCP server using Kea DHCP4 server on Ub
 
 ## Features
 
-- **Multi-subnet support**: Serves 3 different network subnets
 - **Kea DHCP4 server**: Modern, high-performance DHCP server
 - **Network monitoring**: Built-in tools for capturing and analyzing DHCP traffic
 - **Automated provisioning**: One-command setup using Vagrant
@@ -26,18 +25,16 @@ The DHCP server is configured to serve the following subnets:
 
 | Subnet | Pool Range | Gateway | Domain |
 |--------|------------|---------|---------|
-| 192.168.10.0/24 | 192.168.10.100 - 192.168.10.200 | 192.168.10.1 | icesi.edu.co |
-| 192.168.20.0/24 | 192.168.20.100 - 192.168.20.200 | 192.168.20.1 | icesi.edu.co |
-| 192.168.100.0/24 | 192.168.100.50 - 192.168.100.99 | 192.168.100.1 | icesi.edu.co |
+| 192.168.30.0/24 | 192.168.30.2 - 192.168.30.254 | 192.168.30.1 | plataformas.local |
 
-**Server IP**: 192.168.100.10
+**Server IP**: 192.168.20.50
 
 ## Quick Start
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/EstebanGZam/dhcpv4-setup
-   cd dhcpv4-setup
+   git clone https://github.com/platforms1-icesi/dhcpv4-server
+   cd dhcpv4-server
    ```
 
 2. **Start the virtual machine**
@@ -104,8 +101,8 @@ sudo dhcp-capture
 
 ### DHCP Options Provided
 
-- **DNS Servers**: 8.8.8.8, 8.8.4.4 (Google DNS)
-- **Domain Name**: icesi.edu.co
+- **DNS Servers**: 192.168.20.10, 192.168.20.11
+- **Domain Name**: plataformas.local
 - **Lease Time**: 1 hour (3600 seconds)
 - **Renewal Time**: 15 minutes (900 seconds)
 - **Rebind Time**: 30 minutes (1800 seconds)
@@ -165,10 +162,6 @@ sudo systemctl restart kea-dhcp4-server
 3. Make your changes
 4. Test thoroughly
 5. Submit a pull request
-
-## License
-
-This project is provided for educational and testing purposes. Please ensure compliance with your organization's network policies before deployment.
 
 ## Support
 
