@@ -10,22 +10,20 @@ Vagrant.configure("2") do |config|
     # Hostname
     server.vm.hostname = "dhcp-server"
     
-    # Network Configuration
-    # Private network to connect with relay/switch (where the server will be)
     server.vm.network "public_network", 
-                      ip: "192.168.100.10", 
+                      ip: "192.168.20.50", 
                       netmask: "255.255.255.0",
+                      gateway: "192.168.20.1",
                       bridge: "Intel(R) Gigabit ET Dual Port Server Adapter"
     
     # VirtualBox Configuration
     server.vm.provider "virtualbox" do |vb|
-      vb.name = "DHCP-Server-Icesi"
+      vb.name = "DHCP-Server-Plataformas"
       vb.memory = "1024"
       vb.cpus = 1
       
-      # Enable promiscuous mode to capture network traffic
+      # Enable promiscuous mode to allow DHCP relay
       vb.customize ["modifyvm", :id, "--nicpromisc2", "allow-all"]
-      vb.customize ["modifyvm", :id, "--nicpromisc3", "allow-all"]
     end
     
     # Provisioning Script

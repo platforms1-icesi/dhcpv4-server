@@ -27,6 +27,8 @@ unset DEBIAN_FRONTEND
 echo "=== Configuring Kea DHCP Server ==="
 # Create configuration directory if it doesn't exist
 mkdir -p /etc/kea
+touch /var/log/kea-dhcp4.log
+chmod 666 /var/log/kea-dhcp4.log
 
 # Copy configuration file
 cp /vagrant/configurations/kea-dhcp4.conf /etc/kea/
@@ -118,9 +120,7 @@ echo "  /etc/kea/kea-dhcp4.conf     - Configuration"
 echo "  /var/log/kea-dhcp4.log      - Logs"
 echo "  /var/lib/kea/dhcp4.leases   - Leases"
 echo ""
-echo "Server IP: 192.168.100.10"
+echo "Server IP: 192.168.20.50"
 echo "Configured subnets:"
-echo "  - 192.168.10.0/24 (pool: .100-.200)"
-echo "  - 192.168.20.0/24 (pool: .100-.200)"
-echo "  - 192.168.100.0/24 (pool: .50-.99)"
+echo "  - 192.168.30.0/24 (pool: .2-.254)"
 echo ""
